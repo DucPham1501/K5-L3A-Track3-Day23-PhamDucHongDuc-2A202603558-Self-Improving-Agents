@@ -1,0 +1,12 @@
+{
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Bản vá có thể khôi phục lô cuối chưa đủ phần tử rồi dừng sau khi qua ví dụ công khai, trong khi vẫn thiếu kiểm tra đầu vào rỗng hoặc kích thước lô không dương.",
+  "lesson": "For chunking, reject empty input and reject a nonpositive batch size. Preserve the final partial batch when the item count is not a multiple of the batch size.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 7.5,
+  "predicted_token_change_pct": 5
+}
