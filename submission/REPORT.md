@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Giữ bộ ngưỡng mẫu. Trên 40 cặp, cần tăng ròng ít nhất 4 cặp (+10 điểm phần trăm), hồi quy tối đa 2 cặp và không có hồi quy ở tác vụ protected. Giới hạn tăng token ở 20%, lỗi nghiêm trọng ở 0 và yêu cầu smoke 3/3. Báo p-value và CI 90% để thể hiện độ bất định. Không dùng p-value làm ngưỡng phát hành vì mục tiêu của lượt đo này là kiểm mức cải thiện thực tế cùng giới hạn hồi quy và chi phí. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
