@@ -1,4 +1,6 @@
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 
 class SplitError(ValueError):
@@ -23,7 +25,15 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    rows = []
+    with Path(path).open(encoding="utf-8") as stream:
+        for line in stream:
+            if line.strip():
+                row = json.loads(line)
+                if not isinstance(row, dict) or row.get("split") != "dev":
+                    raise SplitError("Trace phải thuộc tập dev")
+                rows.append(row)
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +48,27 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("Kích thước cụm tối thiểu phải dương")
+
+    groups = {}
+    for row in rows:
+        if row.get("split") != "dev":
+            raise SplitError("Trace phải thuộc tập dev")
+        tags = row["failed_tags"]
+        if row["passed"] or not tags:
+            continue
+        key = f"{row['family']}:{tags[0]}"
+        tasks, evidence = groups.setdefault(key, (set(), []))
+        task_id = row["task_id"]
+        tasks.add(task_id)
+        for event in row["events"]:
+            record = {"task_id": task_id, "split": "dev", "event": event}
+            if event.get("type") == "test_result" and record not in evidence:
+                evidence.append(record)
+
+    return [
+        Cluster(key, sorted(tasks), evidence)
+        for key, (tasks, evidence) in sorted(groups.items())
+        if len(tasks) >= min_size and len(evidence) >= 2
+    ]
